@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
+import { CloudflareAnalytics } from '@/components/ui/CloudflareAnalytics';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
@@ -180,12 +180,7 @@ export default function RootLayout({
             />
           </LocaleProvider>
         </ThemeProvider>
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          type="module"
-          data-cf-beacon='{"token":"c4b4aca69faa427193bbd33b0ee38c18"}'
-          strategy="afterInteractive"
-        />
+        <CloudflareAnalytics />
       </body>
     </html>
   );
