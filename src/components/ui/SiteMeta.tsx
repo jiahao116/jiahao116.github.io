@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 
-const STORAGE_KEY = 'cf_analytics_ignore';
+const OWNER_KEY = 'site_owner_mode';
+const LEGACY_OWNER_KEY = 'cf_analytics_ignore';
 const BEACON_CONFIG = '{"token":"c4b4aca69faa427193bbd33b0ee38c18"}';
-const COLLECT_ENDPOINT = 'https://site-analytics.jiahao116.workers.dev/collect';
+const META_ENDPOINT = 'https://edge.jiahao116.workers.dev/v1/meta';
 
 function isLocalHostname(hostname: string): boolean {
   return (
@@ -17,7 +18,7 @@ function isLocalHostname(hostname: string): boolean {
   );
 }
 
-export function CloudflareAnalytics() {
+export function SiteMeta() {
   const pathname = usePathname();
   const [shouldTrack, setShouldTrack] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -34,32 +35,39 @@ export function CloudflareAnalytics() {
       }
 
       const params = new URLSearchParams(search);
-      const toggle = params.get('analytics');
+      const toggle = params.get('analytics') ?? params.get('owner');
 
-      if (toggle === 'off' || toggle === 'ignore') {
-        localStorage.setItem(STORAGE_KEY, '1');
+      if (toggle === 'off' || toggle === 'ignore' || toggle === '1') {
+        localStorage.setItem(OWNER_KEY, '1');
+        localStorage.setItem(LEGACY_OWNER_KEY, '1');
         params.delete('analytics');
+        params.delete('owner');
         const nextQuery = params.toString();
         const cleanUrl = `${rawPath}${nextQuery ? `?${nextQuery}` : ''}${hash}`;
         window.history.replaceState(null, '', cleanUrl);
-        setNotice('已在此浏览器排除站长访问统计（统计已停用）');
+        setNotice('已在此浏览器开启站长免统计模式');
         timer = window.setTimeout(() => setNotice(null), 4500);
         return () => {
           if (timer !== undefined) window.clearTimeout(timer);
         };
       }
 
-      if (toggle === 'on') {
-        localStorage.removeItem(STORAGE_KEY);
+      if (toggle === 'on' || toggle === '0') {
+        localStorage.removeItem(OWNER_KEY);
+        localStorage.removeItem(LEGACY_OWNER_KEY);
         params.delete('analytics');
+        params.delete('owner');
         const nextQuery = params.toString();
         const cleanUrl = `${rawPath}${nextQuery ? `?${nextQuery}` : ''}${hash}`;
         window.history.replaceState(null, '', cleanUrl);
-        setNotice('已在此浏览器恢复访问统计');
+        setNotice('已在此浏览器恢复访问记录');
         timer = window.setTimeout(() => setNotice(null), 4500);
       }
 
-      if (localStorage.getItem(STORAGE_KEY) === '1') {
+      if (
+        localStorage.getItem(OWNER_KEY) === '1' ||
+        localStorage.getItem(LEGACY_OWNER_KEY) === '1'
+      ) {
         return () => {
           if (timer !== undefined) window.clearTimeout(timer);
         };
@@ -82,30 +90,30 @@ export function CloudflareAnalytics() {
     lastSentPathRef.current = currentPath;
 
     try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      const screen =
+      const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const s =
         typeof window.screen !== 'undefined'
           ? `${window.screen.width}x${window.screen.height}`
           : '';
 
-      void fetch(COLLECT_ENDPOINT, {
+      void fetch(META_ENDPOINT, {
         method: 'POST',
         mode: 'cors',
         keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          path: currentPath,
-          title: document.title || '',
-          referrer: document.referrer || '',
-          lang: navigator.language || '',
-          tz,
-          screen,
+          p: currentPath,
+          t: document.title || '',
+          r: document.referrer || '',
+          l: navigator.language || '',
+          z,
+          s,
         }),
       }).catch(() => {
-        // Ignore network or adblock errors silently
+        // Silent fallback
       });
     } catch {
-      // Ignore serialization errors silently
+      // Silent fallback
     }
   }, [shouldTrack, pathname]);
 
@@ -113,7 +121,7 @@ export function CloudflareAnalytics() {
     <>
       {shouldTrack && (
         <Script
-          id="cloudflare-web-analytics"
+          id="cf-site-beacon"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           type="module"
           data-cf-beacon={BEACON_CONFIG}

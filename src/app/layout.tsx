@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
-import { CloudflareAnalytics } from '@/components/ui/CloudflareAnalytics';
+import { SiteMeta } from '@/components/ui/SiteMeta';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
@@ -180,7 +180,7 @@ export default function RootLayout({
             />
           </LocaleProvider>
         </ThemeProvider>
-        <CloudflareAnalytics />
+        <SiteMeta />
       </body>
     </html>
   );
