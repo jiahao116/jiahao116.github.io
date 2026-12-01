@@ -50,24 +50,25 @@ export default function Navigation({
     return itemsByLocale?.[resolvedLocale] || itemsByLocale?.[i18n.defaultLocale] || items;
   }, [i18n.defaultLocale, items, itemsByLocale, resolvedLocale]);
 
+  const showNavLinks = effectiveItems.length > 1;
+
   const effectiveSiteTitle = useMemo(() => {
     return siteTitleByLocale?.[resolvedLocale] || siteTitleByLocale?.[i18n.defaultLocale] || siteTitle;
   }, [i18n.defaultLocale, resolvedLocale, siteTitle, siteTitleByLocale]);
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      setScrolled(isScrolled);
+      setScrolled(window.scrollY > 12);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const visibleSections = useRef(new Set<string>());
 
   useEffect(() => {
-    if (enableOnePageMode) {
+    if (enableOnePageMode && showNavLinks) {
       setActiveHash(window.location.hash);
       const handleHashChange = () => setActiveHash(window.location.hash);
       window.addEventListener('hashchange', handleHashChange);
@@ -91,13 +92,11 @@ export default function Navigation({
         }
       };
 
-      const observerOptions = {
+      const observer = new IntersectionObserver(observerCallback, {
         root: null,
         rootMargin: '-20% 0px -60% 0px',
         threshold: 0,
-      };
-
-      const observer = new IntersectionObserver(observerCallback, observerOptions);
+      });
 
       effectiveItems.forEach((item) => {
         if (item.type === 'page') {
@@ -111,7 +110,7 @@ export default function Navigation({
         observer.disconnect();
       };
     }
-  }, [enableOnePageMode, effectiveItems]);
+  }, [enableOnePageMode, effectiveItems, showNavLinks]);
 
   const isDesktopItemActive = (item: SiteConfig['navigation'][number]) =>
     enableOnePageMode
@@ -161,47 +160,33 @@ export default function Navigation({
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
-          <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
+          <div
             className={cn(
-              'transition-all duration-300 ease-out',
+              'transition-colors duration-200',
               scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
+                ? 'bg-background/85 backdrop-blur-md border-b border-neutral-200/70 dark:border-neutral-800/80'
                 : 'bg-transparent'
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex justify-between items-center h-16 lg:h-20">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex-shrink-0"
+            <div className="max-w-5xl mx-auto px-5 sm:px-8">
+              <div className="flex justify-between items-center h-14 lg:h-16">
+                <Link
+                  href="/"
+                  className="text-[1.15rem] lg:text-[1.25rem] font-serif font-medium tracking-tight text-primary hover:text-accent transition-colors duration-150"
                 >
-                  <Link
-                    href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
-                  >
-                    {effectiveSiteTitle}
-                  </Link>
-                </motion.div>
+                  {effectiveSiteTitle}
+                </Link>
 
-                <div className="hidden lg:block">
-                  <div className="ml-10 flex items-center space-x-3">
+                <div className="flex items-center space-x-2">
+                  {showNavLinks && (
                     <div
                       ref={navContainerRef}
-                      className="relative flex items-baseline space-x-1"
+                      className="hidden lg:flex relative items-baseline space-x-1 mr-2"
                       onMouseLeave={() => setHoveredHref(null)}
                     >
                       {indicatorStyle && (
                         <motion.div
-                          className={cn(
-                            'absolute rounded-lg pointer-events-none',
-                            hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
-                          )}
+                          className="absolute rounded-md pointer-events-none bg-neutral-200/50 dark:bg-neutral-800"
                           initial={false}
                           animate={{
                             left: indicatorStyle.left,
@@ -212,7 +197,7 @@ export default function Navigation({
                           transition={{
                             type: 'spring',
                             stiffness: 400,
-                            damping: 28,
+                            damping: 30,
                           }}
                         />
                       )}
@@ -229,12 +214,10 @@ export default function Navigation({
                             onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
+                              'relative px-2.5 py-1.5 text-sm rounded-md transition-colors duration-150',
                               isActive
-                                ? 'text-primary'
-                                : hoveredHref === href
-                                  ? 'text-primary'
-                                  : 'text-neutral-600'
+                                ? 'text-primary font-medium'
+                                : 'text-neutral-500 hover:text-primary dark:text-neutral-400 dark:hover:text-neutral-100'
                             )}
                           >
                             {item.title}
@@ -242,44 +225,38 @@ export default function Navigation({
                         );
                       })}
                     </div>
-                    <LanguageToggle i18n={i18n} />
-                    <ThemeToggle />
-                  </div>
-                </div>
+                  )}
 
-                <div className="lg:hidden flex items-center space-x-2">
                   <LanguageToggle i18n={i18n} />
                   <ThemeToggle />
-                  <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
-                    <span className="sr-only">{messages.navigation.openMainMenu}</span>
-                    <motion.div
-                      animate={{ rotate: open ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
+
+                  {showNavLinks && (
+                    <Disclosure.Button className="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-neutral-500 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none transition-colors duration-150">
+                      <span className="sr-only">{messages.navigation.openMainMenu}</span>
                       {open ? (
-                        <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
+                        <XMarkIcon className="block h-5 w-5" aria-hidden="true" />
                       ) : (
-                        <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
+                        <Bars3Icon className="block h-5 w-5" aria-hidden="true" />
                       )}
-                    </motion.div>
-                  </Disclosure.Button>
+                    </Disclosure.Button>
+                  )}
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           <AnimatePresence>
-            {open && (
+            {showNavLinks && open && (
               <Disclosure.Panel static>
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
+                  transition={{ duration: 0.2 }}
+                  className="lg:hidden bg-background/95 backdrop-blur-md border-b border-neutral-200/70 dark:border-neutral-800/80"
                 >
-                  <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    {effectiveItems.map((item, index) => {
+                  <div className="max-w-5xl mx-auto px-5 py-3 space-y-1">
+                    {effectiveItems.map((item) => {
                       const isActive = enableOnePageMode
                         ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
                         : (item.href === '/'
@@ -291,27 +268,21 @@ export default function Navigation({
                         : item.href;
 
                       return (
-                        <motion.div
+                        <Disclosure.Button
                           key={item.target}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
+                          as={Link}
+                          href={href}
+                          prefetch={true}
+                          onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                          className={cn(
+                            'block px-3 py-2 rounded-md text-sm transition-colors duration-150',
+                            isActive
+                              ? 'text-primary font-medium bg-neutral-100 dark:bg-neutral-800'
+                              : 'text-neutral-600 dark:text-neutral-400 hover:text-primary'
+                          )}
                         >
-                          <Disclosure.Button
-                            as={Link}
-                            href={href}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
-                            className={cn(
-                              'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
-                              isActive
-                                ? 'text-primary bg-accent/10 border-l-4 border-accent'
-                                : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
-                            )}
-                          >
-                            {item.title}
-                          </Disclosure.Button>
-                        </motion.div>
+                          {item.title}
+                        </Disclosure.Button>
                       );
                     })}
                   </div>

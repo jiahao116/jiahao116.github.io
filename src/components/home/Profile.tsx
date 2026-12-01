@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import {
     EnvelopeIcon,
@@ -90,201 +90,184 @@ export default function Profile({ author, social, features, researchInterests }:
     ];
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="sticky top-8"
-        >
-            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
-                {author.avatar && (
+        <aside className="lg:sticky lg:top-24 flex flex-col items-center lg:items-start text-center lg:text-left">
+            {author.avatar && (
+                <div className="w-44 h-44 sm:w-48 sm:h-48 mb-5 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/[0.08] dark:ring-white/[0.12]">
                     <Image
                         src={author.avatar}
                         alt={author.name}
-                        width={256}
-                        height={256}
+                        width={224}
+                        height={224}
                         className="w-full h-full object-cover object-[32%_center]"
                         priority
                     />
-                )}
-            </div>
+                </div>
+            )}
 
-            <div className="text-center mb-6">
-                <h1 className="text-3xl font-serif font-bold text-primary mb-2">
+            <div className="mb-4">
+                <h1 className="text-[1.75rem] font-serif font-medium tracking-tight text-primary leading-tight">
                     {author.name}
                 </h1>
                 {author.title && (
-                    <p className="text-lg text-accent font-medium mb-1">{author.title}</p>
+                    <p className="text-[0.95rem] text-neutral-600 dark:text-neutral-300 mt-1">{author.title}</p>
                 )}
                 {author.institution && (
-                    <p className="text-neutral-600 mb-2">{author.institution}</p>
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">{author.institution}</p>
                 )}
             </div>
 
-            <div className="flex flex-col items-center gap-3 mb-6 relative px-2">
-                <div className="flex flex-col items-center gap-2">
-                    {social.email && (
-                        <a
-                            href={`mailto:${social.email}`}
-                            className="inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200"
-                            aria-label={messages.profile.email}
-                        >
-                            <EnvelopeIcon className="h-5 w-5 shrink-0" />
-                            <span>{social.email}</span>
-                        </a>
-                    )}
-                    {social.github && (
-                        <a
-                            href={social.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200"
-                            aria-label="GitHub"
-                        >
-                            <Github className="h-5 w-5 shrink-0" />
-                            <span>GitHub</span>
-                        </a>
-                    )}
-                </div>
+            <div className="flex flex-col items-center lg:items-start gap-1.5 relative">
+                {social.email && (
+                    <a
+                        href={`mailto:${social.email}`}
+                        className="group inline-flex items-center gap-2 text-[0.875rem] text-neutral-600 dark:text-neutral-400 hover:text-primary dark:hover:text-neutral-100 transition-colors duration-150"
+                        aria-label={messages.profile.email}
+                    >
+                        <EnvelopeIcon className="h-4 w-4 shrink-0 text-neutral-400 dark:text-neutral-500 group-hover:text-accent transition-colors" />
+                        <span>{social.email}</span>
+                    </a>
+                )}
+                {social.github && (
+                    <a
+                        href={social.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 text-[0.875rem] text-neutral-600 dark:text-neutral-400 hover:text-primary dark:hover:text-neutral-100 transition-colors duration-150"
+                        aria-label="GitHub"
+                    >
+                        <Github className="h-4 w-4 shrink-0 text-neutral-400 dark:text-neutral-500 group-hover:text-accent transition-colors" />
+                        <span>GitHub</span>
+                    </a>
+                )}
 
-                {socialLinks.map((link) => {
-                    const IconComponent = link.icon;
-                    if (link.isLocation) {
-                        return (
-                            <div key={link.name} className="relative">
-                                <button
-                                    onMouseEnter={() => {
-                                        if (!isAddressPinned) setShowAddress(true);
-                                        setLastClickedTooltip('address');
-                                    }}
-                                    onMouseLeave={() => !isAddressPinned && setShowAddress(false)}
-                                    onClick={() => {
-                                        setIsAddressPinned(!isAddressPinned);
-                                        setShowAddress(!isAddressPinned);
-                                        setLastClickedTooltip('address');
-                                    }}
-                                    className={`p-2 sm:p-2 transition-colors duration-200 ${isAddressPinned
-                                        ? 'text-accent'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-accent'
-                                        }`}
-                                    aria-label={link.name}
-                                >
-                                    {isAddressPinned ? (
-                                        <MapPinSolidIcon className="h-5 w-5" />
-                                    ) : (
-                                        <MapPinIcon className="h-5 w-5" />
-                                    )}
-                                </button>
-
-                                <AnimatePresence>
-                                    {(showAddress || isAddressPinned) && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                            animate={{ opacity: 1, y: -10, scale: 1 }}
-                                            exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                            className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-neutral-800 text-white px-4 py-3 rounded-lg text-sm font-medium shadow-lg max-w-[calc(100vw-2rem)] sm:max-w-none sm:whitespace-nowrap ${lastClickedTooltip === 'address' ? 'z-20' : 'z-10'}`}
+                {socialLinks.length > 0 && (
+                    <div className="flex items-center gap-2 pt-1">
+                        {socialLinks.map((link) => {
+                            const IconComponent = link.icon;
+                            if (link.isLocation) {
+                                return (
+                                    <div key={link.name} className="relative">
+                                        <button
                                             onMouseEnter={() => {
                                                 if (!isAddressPinned) setShowAddress(true);
                                                 setLastClickedTooltip('address');
                                             }}
                                             onMouseLeave={() => !isAddressPinned && setShowAddress(false)}
+                                            onClick={() => {
+                                                setIsAddressPinned(!isAddressPinned);
+                                                setShowAddress(!isAddressPinned);
+                                                setLastClickedTooltip('address');
+                                            }}
+                                            className={`p-1.5 transition-colors duration-150 ${isAddressPinned
+                                                ? 'text-accent'
+                                                : 'text-neutral-500 dark:text-neutral-400 hover:text-accent'
+                                                }`}
+                                            aria-label={link.name}
                                         >
-                                            <div className="text-center">
-                                                <div className="flex items-center justify-center space-x-2 mb-1">
-                                                    <p className="font-semibold">{messages.profile.workAddress}</p>
-                                                    {!isAddressPinned && (
-                                                        <div className="flex items-center space-x-0.5 text-xs text-neutral-400 opacity-60">
-                                                            <Pin className="h-2.5 w-2.5" />
-                                                            <span className="hidden sm:inline">{messages.profile.click}</span>
+                                            {isAddressPinned ? (
+                                                <MapPinSolidIcon className="h-4 w-4" />
+                                            ) : (
+                                                <MapPinIcon className="h-4 w-4" />
+                                            )}
+                                        </button>
+
+                                        <AnimatePresence>
+                                            {(showAddress || isAddressPinned) && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: 8 }}
+                                                    animate={{ opacity: 1, y: -8 }}
+                                                    exit={{ opacity: 0, y: -12 }}
+                                                    className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-neutral-800 text-white px-4 py-3 rounded-lg text-xs shadow-lg max-w-[calc(100vw-2rem)] sm:max-w-none sm:whitespace-nowrap ${lastClickedTooltip === 'address' ? 'z-20' : 'z-10'}`}
+                                                    onMouseEnter={() => {
+                                                        if (!isAddressPinned) setShowAddress(true);
+                                                        setLastClickedTooltip('address');
+                                                    }}
+                                                    onMouseLeave={() => !isAddressPinned && setShowAddress(false)}
+                                                >
+                                                    <div className="text-center">
+                                                        <div className="flex items-center justify-center space-x-2 mb-1">
+                                                            <p className="font-semibold">{messages.profile.workAddress}</p>
+                                                            {!isAddressPinned && (
+                                                                <div className="flex items-center space-x-0.5 text-xs text-neutral-400">
+                                                                    <Pin className="h-2.5 w-2.5" />
+                                                                    <span className="hidden sm:inline">{messages.profile.click}</span>
+                                                                </div>
+                                                            )}
                                                         </div>
-                                                    )}
-                                                </div>
-                                                {social.location_details?.map((line, i) => (
-                                                    <p key={i} className="break-words">{line}</p>
-                                                ))}
-                                                <div className="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2 justify-center">
-                                                    {social.location_url && (
-                                                        <a
-                                                            href={social.location_url}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="inline-flex items-center justify-center space-x-2 bg-accent hover:bg-accent-dark text-white px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200 w-full sm:w-auto"
-                                                        >
-                                                            <MapPinIcon className="h-4 w-4" />
-                                                            <span>{messages.profile.googleMap}</span>
-                                                        </a>
-                                                    )}
-                                                </div>
-                                            </div>
-                                            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-neutral-800"></div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        );
-                    }
-                    return (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200"
-                            aria-label={link.name}
-                        >
-                            <IconComponent className="h-5 w-5" />
-                        </a>
-                    );
-                })}
+                                                        {social.location_details?.map((line, i) => (
+                                                            <p key={i} className="break-words">{line}</p>
+                                                        ))}
+                                                        {social.location_url && (
+                                                            <div className="mt-2 flex justify-center">
+                                                                <a
+                                                                    href={social.location_url}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="inline-flex items-center space-x-1.5 bg-accent hover:bg-accent-dark text-white px-2.5 py-1 rounded text-xs font-medium transition-colors"
+                                                                >
+                                                                    <MapPinIcon className="h-3.5 w-3.5" />
+                                                                    <span>{messages.profile.googleMap}</span>
+                                                                </a>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                );
+                            }
+                            return (
+                                <a
+                                    key={link.name}
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-accent transition-colors duration-150"
+                                    aria-label={link.name}
+                                >
+                                    <IconComponent className="h-4 w-4" />
+                                </a>
+                            );
+                        })}
+                    </div>
+                )}
             </div>
 
             {researchInterests && researchInterests.length > 0 && (
-                <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
-                    <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
-                    <div className="space-y-2 text-sm text-neutral-700 dark:text-neutral-500">
+                <div className="w-full max-w-xs lg:max-w-none pt-5 mt-6 border-t border-neutral-200/80 dark:border-neutral-800/80">
+                    <h2 className="text-[11px] font-sans font-medium uppercase tracking-[0.12em] text-neutral-400 dark:text-neutral-500 mb-3">
+                        {messages.profile.researchInterests}
+                    </h2>
+                    <ul className="space-y-1.5 text-[0.875rem] text-neutral-700 dark:text-neutral-300 leading-snug">
                         {researchInterests.map((interest, index) => (
-                            <div key={index}>{interest}</div>
+                            <li key={index}>{interest}</li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             )}
 
             {features.enable_likes && (
-                <div className="flex justify-center">
-                    <div className="relative">
-                        <motion.button
-                            onClick={handleLike}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${hasLiked
-                                ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
-                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer'
-                                }`}
-                        >
-                            {hasLiked ? (
-                                <HeartSolidIcon className="h-4 w-4" />
-                            ) : (
-                                <HeartIcon className="h-4 w-4" />
-                            )}
-                            <span>{hasLiked ? messages.profile.liked : messages.profile.like}</span>
-                        </motion.button>
-
-                        <AnimatePresence>
-                            {showThanks && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                    animate={{ opacity: 1, y: -10, scale: 1 }}
-                                    exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                    className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg whitespace-nowrap"
-                                >
-                                    {messages.profile.thanks} 😊
-                                    <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-accent"></div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
+                <div className="mt-6">
+                    <button
+                        onClick={handleLike}
+                        className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-md font-medium text-xs transition-colors duration-150 ${hasLiked
+                            ? 'bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400'
+                            : 'border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-red-300 hover:text-red-600 cursor-pointer'
+                            }`}
+                    >
+                        {hasLiked ? (
+                            <HeartSolidIcon className="h-3.5 w-3.5" />
+                        ) : (
+                            <HeartIcon className="h-3.5 w-3.5" />
+                        )}
+                        <span>{hasLiked ? messages.profile.liked : messages.profile.like}</span>
+                    </button>
+                    {showThanks && (
+                        <p className="mt-1.5 text-xs text-accent">{messages.profile.thanks}</p>
+                    )}
                 </div>
             )}
-        </motion.div>
+        </aside>
     );
 }
