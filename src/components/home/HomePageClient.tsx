@@ -58,7 +58,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 lg:py-11">
+    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-5 lg:py-7">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-4">
           <Profile
@@ -69,9 +69,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           />
         </div>
 
-        <div className="lg:col-span-8 space-y-10">
+        <div className="lg:col-span-8 space-y-8">
           {data.pagesToShow.map((page) => (
-            <section key={page.id} id={page.id} className="scroll-mt-20 space-y-11">
+            <section key={page.id} id={page.id} className="scroll-mt-20 space-y-8">
               {page.type === 'about' && page.sections.map((section: SectionConfig) => {
                 switch (section.type) {
                   case 'markdown':
