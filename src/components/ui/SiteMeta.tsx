@@ -18,6 +18,16 @@ function isLocalHostname(hostname: string): boolean {
   );
 }
 
+function generateVisitToken(): string {
+  try {
+    const bytes = new Uint8Array(12);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return '';
+  }
+}
+
 export function SiteMeta() {
   const pathname = usePathname();
   const [shouldTrack, setShouldTrack] = useState(false);
@@ -89,32 +99,104 @@ export function SiteMeta() {
     if (lastSentPathRef.current === currentPath) return;
     lastSentPathRef.current = currentPath;
 
-    try {
-      const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      const s =
-        typeof window.screen !== 'undefined'
-          ? `${window.screen.width}x${window.screen.height}`
-          : '';
+    let visitToken = '';
+    let enterAt = 0;
+    let lastSentDur = -1;
 
-      void fetch(META_ENDPOINT, {
-        method: 'POST',
-        mode: 'cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          p: currentPath,
-          t: document.title || '',
-          r: document.referrer || '',
-          l: navigator.language || '',
-          z,
-          s,
-        }),
-      }).catch(() => {
+    const startVisit = () => {
+      visitToken = generateVisitToken();
+      enterAt = Date.now();
+      lastSentDur = -1;
+
+      try {
+        const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const s =
+          typeof window.screen !== 'undefined'
+            ? `${window.screen.width}x${window.screen.height}`
+            : '';
+
+        void fetch(META_ENDPOINT, {
+          method: 'POST',
+          mode: 'cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            k: visitToken,
+            p: currentPath,
+            t: document.title || '',
+            r: document.referrer || '',
+            l: navigator.language || '',
+            z,
+            s,
+          }),
+        }).catch(() => {
+          // Silent fallback
+        });
+      } catch {
         // Silent fallback
+      }
+    };
+
+    const sendLeave = () => {
+      if (!visitToken || !enterAt) return;
+      const dur = Math.max(0, Math.round((Date.now() - enterAt) / 1000));
+      if (dur === lastSentDur) return;
+      lastSentDur = dur;
+
+      const body = JSON.stringify({
+        a: 'u',
+        k: visitToken,
+        d: dur,
       });
-    } catch {
-      // Silent fallback
-    }
+
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        try {
+          if (navigator.sendBeacon(META_ENDPOINT, body)) return;
+        } catch {
+          // Fallback to keepalive fetch
+        }
+      }
+
+      try {
+        void fetch(META_ENDPOINT, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body,
+        }).catch(() => {
+          // Silent fallback
+        });
+      } catch {
+        // Silent fallback
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        sendLeave();
+      }
+    };
+
+    const onPageShow = (ev: PageTransitionEvent) => {
+      if (ev.persisted) {
+        startVisit();
+      }
+    };
+
+    startVisit();
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', sendLeave);
+    window.addEventListener('pageshow', onPageShow);
+
+    return () => {
+      sendLeave();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', sendLeave);
+      window.removeEventListener('pageshow', onPageShow);
+    };
   }, [shouldTrack, pathname]);
 
   return (
