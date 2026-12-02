@@ -39,6 +39,7 @@ export interface HomePageLocaleData {
   social: SiteConfig['social'];
   features: SiteConfig['features'];
   enableOnePageMode?: boolean;
+  profileStatus?: string;
   researchInterests?: string[];
   pagesToShow: PageData[];
 }
@@ -65,6 +66,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
             author={data.author}
             social={data.social}
             features={data.features}
+            status={data.profileStatus}
             researchInterests={data.researchInterests}
           />
         </div>

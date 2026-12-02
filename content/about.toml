@@ -2,6 +2,7 @@ type = "about"
 title = "About"
 
 [profile]
+status = "Currently applying for a PhD position — feel free to [reach out](mailto:caojiahao116@gmail.com)."
 research_interests = [
   "Quantum Information",
   "Quantum Many-Body Physics",

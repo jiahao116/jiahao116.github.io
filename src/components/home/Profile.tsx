@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
+import ReactMarkdown from 'react-markdown';
 import {
     EnvelopeIcon,
     AcademicCapIcon,
@@ -30,10 +31,11 @@ interface ProfileProps {
     author: SiteConfig['author'];
     social: SiteConfig['social'];
     features: SiteConfig['features'];
+    status?: string;
     researchInterests?: string[];
 }
 
-export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
+export default function Profile({ author, social, features, status, researchInterests }: ProfileProps) {
     const messages = useMessages();
 
     const [hasLiked, setHasLiked] = useState(false);
@@ -233,6 +235,31 @@ export default function Profile({ author, social, features, researchInterests }:
                     </div>
                 )}
             </div>
+
+            {status && (
+                <div className="w-full max-w-xs lg:max-w-none mt-5 lg:border-l-2 lg:border-accent/65 lg:pl-3.5 text-[0.875rem] leading-relaxed text-neutral-700 dark:text-neutral-300">
+                    <ReactMarkdown
+                        components={{
+                            p: ({ children }) => <p className="m-0">{children}</p>,
+                            a: ({ href, children }) => {
+                                const isMailto = href?.startsWith('mailto:');
+                                return (
+                                    <a
+                                        href={href}
+                                        target={isMailto ? undefined : '_blank'}
+                                        rel={isMailto ? undefined : 'noopener noreferrer'}
+                                        className="text-primary underline decoration-neutral-300 dark:decoration-neutral-600 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors duration-150"
+                                    >
+                                        {children}
+                                    </a>
+                                );
+                            },
+                        }}
+                    >
+                        {status}
+                    </ReactMarkdown>
+                </div>
+            )}
 
             {researchInterests && researchInterests.length > 0 && (
                 <div className="w-full max-w-xs lg:max-w-none pt-5 mt-6 border-t border-neutral-200/80 dark:border-neutral-800/80">
