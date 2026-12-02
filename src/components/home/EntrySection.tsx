@@ -9,6 +9,8 @@ export interface EntryItem {
     date?: string;
     url?: string;
     description?: string;
+    hn_url?: string;
+    hn_label?: string;
 }
 
 interface EntrySectionProps {
@@ -71,6 +73,23 @@ export default function EntrySection({ title, intro, entries }: EntrySectionProp
                                     ) : (
                                         entry.title
                                     )}
+                                    {entry.hn_url && (() => {
+                                        const hnSameOrigin =
+                                            entry.hn_url.startsWith('/') ||
+                                            entry.hn_url.startsWith('#') ||
+                                            /^https?:\/\/jiahao116\.github\.io(\/|$)/i.test(entry.hn_url);
+                                        return (
+                                            <a
+                                                href={entry.hn_url}
+                                                target={hnSameOrigin ? undefined : '_blank'}
+                                                rel={hnSameOrigin ? undefined : 'noopener noreferrer'}
+                                                title="Read Hacker News discussion"
+                                                className="inline-block ml-2 align-middle font-mono text-[10px] leading-none uppercase tracking-wider px-1.5 py-1 rounded border border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 hover:border-[#ff6600]/45 hover:text-[#ff6600] hover:bg-[#ff6600]/5 transition-colors duration-150"
+                                            >
+                                                {entry.hn_label || 'HN'}
+                                            </a>
+                                        );
+                                    })()}
                                 </h3>
                                 {entry.date && (
                                     <time className="font-mono text-xs text-neutral-400 dark:text-neutral-500 tabular-nums shrink-0">
