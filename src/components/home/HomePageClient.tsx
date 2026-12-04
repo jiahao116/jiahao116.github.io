@@ -5,7 +5,7 @@ import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
 import EntrySection, { type EntryItem } from '@/components/home/EntrySection';
-import TopicsSection from '@/components/home/TopicsSection';
+import TopicsSection, { type TopicItem } from '@/components/home/TopicsSection';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
@@ -27,7 +27,7 @@ interface SectionConfig {
   collection?: string;
   intro?: string;
   entries?: EntryItem[];
-  topics?: string[];
+  topics?: TopicItem[];
 }
 
 type PageData =

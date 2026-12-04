@@ -22,11 +22,4 @@ id = "specific_interests"
 type = "topics"
 title = "Topics of Interest"
 intro = "Some specific topics across physics and mathematics"
-topics = [
-  "Tensor Networks",
-  "Quantum Circuits",
-  "Black Hole Information Paradox",
-  "Many-Body Quantum Simulation",
-  "Non-Abelian Quantum Thermodynamics",
-  "Algebraic and Analytic Number Theory"
-]
+source = "topics_reading.toml"

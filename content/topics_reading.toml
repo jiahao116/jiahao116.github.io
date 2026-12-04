@@ -1,0 +1,174 @@
+# Curated reading lists for the homepage "Topics of Interest" section.
+# Each entry reserves a `comment = ""` field (supports Markdown and $LaTeX$).
+# Empty comments are automatically hidden on the site until filled in.
+
+[[topics]]
+id = "tensor-network-theory"
+title = "Tensor Network Theory"
+
+[[topics.papers]]
+title = "Matrix Product State Representations"
+authors = "D. Pérez-García, F. Verstraete, M. M. Wolf, and J. I. Cirac"
+venue = "Quantum Inf. Comput. 7, 401 (2007)"
+url = "https://arxiv.org/abs/quant-ph/0608197"
+comment = ""
+
+[[topics.papers]]
+title = "A Quantum Version of Wielandt's Inequality"
+authors = "M. Sanz, D. Pérez-García, M. M. Wolf, and J. I. Cirac"
+venue = "IEEE Trans. Inf. Theory 56, 4668 (2010)"
+url = "https://arxiv.org/abs/0909.5347"
+comment = ""
+
+[[topics.papers]]
+title = "Classifying Quantum Phases Using Matrix Product States and Projected Entangled Pair States"
+authors = "N. Schuch, D. Pérez-García, and J. I. Cirac"
+venue = "Phys. Rev. B 84, 165139 (2011)"
+url = "https://arxiv.org/abs/1010.3732"
+comment = ""
+
+[[topics.papers]]
+title = "Matrix Product States and Projected Entangled Pair States: Concepts, Symmetries, Theorems"
+authors = "J. I. Cirac, D. Pérez-García, N. Schuch, and F. Verstraete"
+venue = "Rev. Mod. Phys. 93, 045003 (2021)"
+url = "https://arxiv.org/abs/2011.12127"
+comment = ""
+
+[[topics]]
+id = "quantum-circuits"
+title = "Quantum Circuits"
+
+[[topics.papers]]
+title = "Quantum Circuits Assisted by Local Operations and Classical Communication: Transformations and Phases of Matter"
+authors = "L. Piroli, G. Styliaris, and J. I. Cirac"
+venue = "Phys. Rev. Lett. 127, 220503 (2021)"
+url = "https://arxiv.org/abs/2103.13367"
+comment = ""
+
+[[topics.papers]]
+title = "Emergent Statistical Mechanics of Entanglement in Random Unitary Circuits"
+authors = "T. Zhou and A. Nahum"
+venue = "Phys. Rev. B 99, 174205 (2019)"
+url = "https://arxiv.org/abs/1804.09737"
+comment = ""
+
+[[topics]]
+id = "black-hole-information-paradox"
+title = "Black Hole Information Paradox"
+
+[[topics.papers]]
+title = "Entropy of an n-System from Its Correlation with a k-Reservoir"
+authors = "E. Lubkin"
+venue = "J. Math. Phys. 19, 1028 (1978)"
+url = "https://doi.org/10.1063/1.523763"
+comment = ""
+
+[[topics.papers]]
+title = "Information in Black Hole Radiation"
+authors = "D. N. Page"
+venue = "Phys. Rev. Lett. 71, 3743 (1993)"
+url = "https://arxiv.org/abs/hep-th/9306083"
+comment = ""
+
+[[topics.papers]]
+title = "Black Holes as Mirrors: Quantum Information in Random Subsystems"
+authors = "P. Hayden and J. Preskill"
+venue = "JHEP 09 (2007) 120"
+url = "https://arxiv.org/abs/0708.4025"
+comment = ""
+
+[[topics.papers]]
+title = "Replica Wormholes and the Black Hole Interior"
+authors = "G. Penington, S. H. Shenker, D. Stanford, and Z. Yang"
+venue = "JHEP 03 (2022) 205 (arXiv:1911.11977)"
+url = "https://arxiv.org/abs/1911.11977"
+comment = ""
+
+[[topics.papers]]
+title = "Replica Wormholes and the Entropy of Hawking Radiation"
+authors = "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini"
+venue = "JHEP 05 (2020) 013 (arXiv:1911.12333)"
+url = "https://arxiv.org/abs/1911.12333"
+comment = ""
+
+[[topics.papers]]
+title = "Replica Wormhole and Information Retrieval in the SYK Model Coupled to Majorana Chains"
+authors = "Y. Chen, X.-L. Qi, and P. Zhang"
+venue = "JHEP 06 (2020) 121"
+url = "https://arxiv.org/abs/2003.13147"
+comment = ""
+
+[[topics.papers]]
+title = "Entanglement Transition and Replica Wormholes in the Dissipative Sachdev–Ye–Kitaev Model"
+authors = "H. Wang, C. Liu, P. Zhang, and A. M. García-García"
+venue = "Phys. Rev. D 109, 046005 (2024)"
+url = "https://arxiv.org/abs/2306.12571"
+comment = ""
+
+[[topics.papers]]
+title = "Page Curve Entanglement Dynamics in an Analytically Solvable Model"
+authors = "S. Kehrein"
+venue = "Phys. Rev. B 109, 224308 (2024)"
+url = "https://arxiv.org/abs/2311.18045"
+comment = ""
+
+[[topics.papers]]
+title = "Sharp Page Transitions in Generic Hamiltonian Dynamics"
+authors = "L. H. Li, S. Kehrein, and S. Gopalakrishnan"
+venue = "Phys. Rev. B 112, 014307 (2025)"
+url = "https://arxiv.org/abs/2502.03524"
+comment = ""
+
+[[topics]]
+id = "many-body-quantum-simulation"
+title = "Many-Body Quantum Simulation"
+
+[[topics.papers]]
+title = "Probing Rényi Entanglement Entropy via Randomized Measurements"
+authors = "T. Brydges, A. Elben, P. Jurcevic, B. Vermersch, C. Maier, B. P. Lanyon, P. Zoller, R. Blatt, and C. F. Roos"
+venue = "Science 364, 260 (2019)"
+url = "https://arxiv.org/abs/1806.05747"
+comment = ""
+
+[[topics]]
+id = "non-abelian-quantum-thermodynamics"
+title = "Non-Abelian Quantum Thermodynamics"
+
+[[topics.papers]]
+title = "Microcanonical and Resource-Theoretic Derivations of the Thermal State of a Quantum System with Noncommuting Charges"
+authors = "N. Yunger Halpern, P. Faist, J. Oppenheim, and A. Winter"
+venue = "Nat. Commun. 7, 12051 (2016)"
+url = "https://arxiv.org/abs/1512.01189"
+comment = ""
+
+[[topics.papers]]
+title = "Non-Abelian Eigenstate Thermalization Hypothesis"
+authors = "C. Murthy, A. Babakhani, F. Iniguez, M. Srednicki, and N. Yunger Halpern"
+venue = "Phys. Rev. Lett. 130, 140402 (2023)"
+url = "https://arxiv.org/abs/2206.05310"
+comment = ""
+
+[[topics.papers]]
+title = "Noncommuting Conserved Charges in Quantum Thermodynamics and Beyond"
+authors = "S. Majidy, W. F. Braasch Jr., A. Lasek, T. Upadhyaya, A. Kalev, and N. Yunger Halpern"
+venue = "Nat. Rev. Phys. 5, 689 (2023)"
+url = "https://arxiv.org/abs/2306.00054"
+comment = ""
+
+[[topics.papers]]
+title = "Far-from-Equilibrium Thermodynamics of Non-Abelian Thermal States"
+authors = "F. L. S. Rodrigues and E. Lutz"
+venue = "Phys. Rev. Lett. 137, 160401 (2026)"
+url = "https://arxiv.org/abs/2510.04788"
+comment = ""
+
+[[topics]]
+id = "algebraic-and-analytic-number-theory"
+title = "Algebraic and Analytic Number Theory"
+
+[[topics.papers]]
+title = "Basic Number Theory"
+authors = "André Weil"
+venue = "Grundlehren der mathematischen Wissenschaften, Vol. 144, Springer (1967)"
+url = "https://link.springer.com/book/10.1007/978-3-642-61945-8"
+comment = ""

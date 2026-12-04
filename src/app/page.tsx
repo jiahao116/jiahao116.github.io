@@ -3,6 +3,7 @@ import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } f
 import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import type { EntryItem } from '@/components/home/EntrySection';
+import type { TopicItem } from '@/components/home/TopicsSection';
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
@@ -20,7 +21,7 @@ interface SectionConfig {
   collection?: string;
   intro?: string;
   entries?: EntryItem[];
-  topics?: string[];
+  topics?: TopicItem[];
 }
 
 interface NewsItem {
@@ -71,11 +72,15 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
           entries: collection?.entries || [],
         };
       }
-      case 'topics':
+      case 'topics': {
+        const topicsData = section.source
+          ? getTomlContent<{ topics?: TopicItem[] }>(section.source, locale)
+          : null;
         return {
           ...section,
-          topics: section.topics || [],
+          topics: topicsData?.topics || section.topics || [],
         };
+      }
       default:
         return section;
     }
