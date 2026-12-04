@@ -9,7 +9,7 @@ import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list' | 'entries';
+  type: 'markdown' | 'publications' | 'list' | 'entries' | 'topics';
   title?: string;
   source?: string;
   filter?: string;
@@ -20,6 +20,7 @@ interface SectionConfig {
   collection?: string;
   intro?: string;
   entries?: EntryItem[];
+  topics?: string[];
 }
 
 interface NewsItem {
@@ -70,6 +71,11 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
           entries: collection?.entries || [],
         };
       }
+      case 'topics':
+        return {
+          ...section,
+          topics: section.topics || [],
+        };
       default:
         return section;
     }

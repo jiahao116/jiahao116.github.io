@@ -18,8 +18,15 @@ source = "homepage_entries.toml"
 collection = "miscellanea"
 
 [[sections]]
-id = "research_notes"
-type = "entries"
-title = "Research Notes"
-source = "homepage_entries.toml"
-collection = "research_notes"
+id = "specific_interests"
+type = "topics"
+title = "Topics of Interest"
+intro = "Some specific topics across physics and mathematics"
+topics = [
+  "Tensor Networks",
+  "Quantum Circuits",
+  "Black Hole Information Paradox",
+  "Many-Body Quantum Simulation",
+  "Non-Abelian Quantum Thermodynamics",
+  "Algebraic and Analytic Number Theory"
+]

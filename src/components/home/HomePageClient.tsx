@@ -5,6 +5,7 @@ import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
 import EntrySection, { type EntryItem } from '@/components/home/EntrySection';
+import TopicsSection from '@/components/home/TopicsSection';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
@@ -15,7 +16,7 @@ import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list' | 'entries';
+  type: 'markdown' | 'publications' | 'list' | 'entries' | 'topics';
   title?: string;
   source?: string;
   filter?: string;
@@ -26,6 +27,7 @@ interface SectionConfig {
   collection?: string;
   intro?: string;
   entries?: EntryItem[];
+  topics?: string[];
 }
 
 type PageData =
@@ -108,6 +110,15 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         title={section.title}
                         intro={section.intro}
                         entries={section.entries || []}
+                      />
+                    );
+                  case 'topics':
+                    return (
+                      <TopicsSection
+                        key={section.id}
+                        title={section.title}
+                        intro={section.intro}
+                        topics={section.topics || []}
                       />
                     );
                   default:
