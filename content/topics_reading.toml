@@ -120,8 +120,15 @@ url = "https://arxiv.org/abs/2502.03524"
 comment = ""
 
 [[topics]]
-id = "many-body-quantum-simulation"
-title = "Many-Body Quantum Simulation"
+id = "many-body-physics-and-quantum-simulation"
+title = "Many-Body Physics and Quantum Simulation"
+
+[[topics.papers]]
+title = "Fate of the False Vacuum: Semiclassical Theory"
+authors = "S. Coleman"
+venue = "Phys. Rev. D 15, 2929 (1977)"
+url = "https://doi.org/10.1103/PhysRevD.15.2929"
+comment = ""
 
 [[topics.papers]]
 title = "Probing Rényi Entanglement Entropy via Randomized Measurements"
@@ -135,31 +142,21 @@ id = "non-abelian-quantum-thermodynamics"
 title = "Non-Abelian Quantum Thermodynamics"
 
 [[topics.papers]]
-title = "Microcanonical and Resource-Theoretic Derivations of the Thermal State of a Quantum System with Noncommuting Charges"
-authors = "N. Yunger Halpern, P. Faist, J. Oppenheim, and A. Winter"
-venue = "Nat. Commun. 7, 12051 (2016)"
-url = "https://arxiv.org/abs/1512.01189"
-comment = ""
-
-[[topics.papers]]
-title = "Non-Abelian Eigenstate Thermalization Hypothesis"
-authors = "C. Murthy, A. Babakhani, F. Iniguez, M. Srednicki, and N. Yunger Halpern"
-venue = "Phys. Rev. Lett. 130, 140402 (2023)"
-url = "https://arxiv.org/abs/2206.05310"
-comment = ""
-
-[[topics.papers]]
-title = "Noncommuting Conserved Charges in Quantum Thermodynamics and Beyond"
-authors = "S. Majidy, W. F. Braasch Jr., A. Lasek, T. Upadhyaya, A. Kalev, and N. Yunger Halpern"
-venue = "Nat. Rev. Phys. 5, 689 (2023)"
-url = "https://arxiv.org/abs/2306.00054"
-comment = ""
-
-[[topics.papers]]
 title = "Far-from-Equilibrium Thermodynamics of Non-Abelian Thermal States"
 authors = "F. L. S. Rodrigues and E. Lutz"
 venue = "Phys. Rev. Lett. 137, 160401 (2026)"
 url = "https://arxiv.org/abs/2510.04788"
+comment = ""
+
+[[topics]]
+id = "information-theory"
+title = "Information Theory"
+
+[[topics.papers]]
+title = "A Mathematical Theory of Communication"
+authors = "C. E. Shannon"
+venue = "Bell Syst. Tech. J. 27, 379–423, 623–656 (1948)"
+url = "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
 comment = ""
 
 [[topics]]
