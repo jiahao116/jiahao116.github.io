@@ -3,21 +3,21 @@
 # Empty comments are automatically hidden on the site until filled in.
 
 [[topics]]
-id = "tensor-network-theory"
-title = "Tensor Network Theory"
+id = "tensor-network-theory-and-phases-of-matter"
+title = "Tensor Network Theory and Phases of Matter"
+
+[[topics.papers]]
+title = "Finitely Correlated States on Quantum Spin Chains"
+authors = "M. Fannes, B. Nachtergaele, and R. F. Werner"
+venue = "Commun. Math. Phys. 144, 443 (1992)"
+url = "https://doi.org/10.1007/BF02099178"
+comment = ""
 
 [[topics.papers]]
 title = "Matrix Product State Representations"
 authors = "D. Pérez-García, F. Verstraete, M. M. Wolf, and J. I. Cirac"
 venue = "Quantum Inf. Comput. 7, 401 (2007)"
 url = "https://arxiv.org/abs/quant-ph/0608197"
-comment = ""
-
-[[topics.papers]]
-title = "A Quantum Version of Wielandt's Inequality"
-authors = "M. Sanz, D. Pérez-García, M. M. Wolf, and J. I. Cirac"
-venue = "IEEE Trans. Inf. Theory 56, 4668 (2010)"
-url = "https://arxiv.org/abs/0909.5347"
 comment = ""
 
 [[topics.papers]]
