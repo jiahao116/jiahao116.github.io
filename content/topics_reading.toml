@@ -92,31 +92,10 @@ url = "https://arxiv.org/abs/1911.11977"
 comment = ""
 
 [[topics.papers]]
-title = "Replica Wormholes and the Entropy of Hawking Radiation"
-authors = "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini"
-venue = "JHEP 05 (2020) 013 (arXiv:1911.12333)"
-url = "https://arxiv.org/abs/1911.12333"
-comment = ""
-
-[[topics.papers]]
 title = "Replica Wormhole and Information Retrieval in the SYK Model Coupled to Majorana Chains"
 authors = "Y. Chen, X.-L. Qi, and P. Zhang"
 venue = "JHEP 06 (2020) 121"
 url = "https://arxiv.org/abs/2003.13147"
-comment = ""
-
-[[topics.papers]]
-title = "Entanglement Transition and Replica Wormholes in the Dissipative Sachdev–Ye–Kitaev Model"
-authors = "H. Wang, C. Liu, P. Zhang, and A. M. García-García"
-venue = "Phys. Rev. D 109, 046005 (2024)"
-url = "https://arxiv.org/abs/2306.12571"
-comment = ""
-
-[[topics.papers]]
-title = "Page Curve Entanglement Dynamics in an Analytically Solvable Model"
-authors = "S. Kehrein"
-venue = "Phys. Rev. B 109, 224308 (2024)"
-url = "https://arxiv.org/abs/2311.18045"
 comment = ""
 
 [[topics.papers]]
