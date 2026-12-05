@@ -107,8 +107,17 @@ export default function Profile({ author, social, features, status, researchInte
             )}
 
             <div className="mb-4">
-                <h1 className="text-[1.75rem] font-serif font-medium tracking-tight text-primary leading-tight">
-                    {author.name}
+                <h1 className="flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2.5 gap-y-0.5 text-[1.75rem] font-serif font-medium tracking-tight text-primary leading-tight">
+                    <span>{author.name}</span>
+                    {author.native_name && (
+                        <span
+                            lang="zh-Hans"
+                            className="text-[1.15rem] font-normal tracking-[0.06em] text-neutral-500 dark:text-neutral-400"
+                            style={{ fontFamily: '"Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif' }}
+                        >
+                            {author.native_name}
+                        </span>
+                    )}
                 </h1>
                 {author.title && (
                     <p className="text-[0.95rem] text-neutral-600 dark:text-neutral-300 mt-1">{author.title}</p>
