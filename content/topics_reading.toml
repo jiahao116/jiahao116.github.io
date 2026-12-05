@@ -7,6 +7,13 @@ id = "tensor-network-theory-and-phases-of-matter"
 title = "Tensor Network Theory and Phases of Matter"
 
 [[topics.papers]]
+title = "Ground-State Degeneracy of the Fractional Quantum Hall States in the Presence of a Random Potential and on High-Genus Riemann Surfaces"
+authors = "X. G. Wen and Q. Niu"
+venue = "Phys. Rev. B 41, 9377 (1990)"
+url = "https://doi.org/10.1103/PhysRevB.41.9377"
+comment = ""
+
+[[topics.papers]]
 title = "Finitely Correlated States on Quantum Spin Chains"
 authors = "M. Fannes, B. Nachtergaele, and R. F. Werner"
 venue = "Commun. Math. Phys. 144, 443 (1992)"
