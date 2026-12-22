@@ -15,6 +15,7 @@ import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
+import NameEasterEgg from '@/components/home/NameEasterEgg';
 
 const OrcidIcon = ({ className }: { className?: string }) => (
     <svg
@@ -110,13 +111,7 @@ export default function Profile({ author, social, features, status, researchInte
                 <h1 className="flex flex-wrap items-baseline justify-center lg:justify-start gap-x-2.5 gap-y-0.5 text-[1.75rem] font-serif font-medium tracking-tight text-primary leading-tight">
                     <span>{author.name}</span>
                     {author.native_name && (
-                        <span
-                            lang="zh-Hans"
-                            className="text-[1.15rem] font-normal tracking-[0.06em] text-neutral-500 dark:text-neutral-400"
-                            style={{ fontFamily: '"Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif' }}
-                        >
-                            {author.native_name}
-                        </span>
+                        <NameEasterEgg name={author.native_name} />
                     )}
                 </h1>
                 {author.title && (
