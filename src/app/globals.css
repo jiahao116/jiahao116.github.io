@@ -184,3 +184,18 @@ body {
   background-color: #18191d;
   border-color: rgba(255, 255, 255, 0.08);
 }
+
+/* False vacuum decay bubble-nucleation View Transition override (Easter egg only) */
+html.vacuum-decay-transition::view-transition-old(root),
+html.vacuum-decay-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.vacuum-decay-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.vacuum-decay-transition::view-transition-new(root) {
+  z-index: 9999;
+}
