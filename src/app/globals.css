@@ -185,7 +185,7 @@ body {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* False vacuum decay bubble-nucleation View Transition override (Easter egg only) */
+/* False vacuum decay bubble-nucleation View Transition for theme switches */
 html.vacuum-decay-transition::view-transition-old(root),
 html.vacuum-decay-transition::view-transition-new(root) {
   animation: none;

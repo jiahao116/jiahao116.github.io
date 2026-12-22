@@ -9,10 +9,8 @@ import { useThemeStore, resolveTheme, type Theme } from '@/lib/stores/themeStore
 import { useMessages } from '@/lib/i18n/useMessages';
 import { cn } from '@/lib/utils';
 
-const DECAY_CLICKS = 7;
-const DECAY_WINDOW_MS = 4000;
-const BUBBLE_DURATION_MS = 780;
-const TOAST_DURATION_MS = 2600;
+const BUBBLE_DURATION_MS = 620;
+const TOAST_DURATION_MS = 2200;
 
 const DECAY_MESSAGES = [
   'false vacuum decayed · tunneling complete',
@@ -71,8 +69,8 @@ export function ThemeToggle() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const clickTimestampsRef = useRef<number[]>([]);
   const messageIndexRef = useRef(0);
+  const transitionIdRef = useRef(0);
   const waveIdRef = useRef(0);
   const toastDelayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -115,10 +113,7 @@ export function ThemeToggle() {
     }
   };
 
-  const triggerFalseVacuumDecay = () => {
-    const currentEffective = resolveTheme(theme);
-    const targetTheme: Theme = currentEffective === 'dark' ? 'light' : 'dark';
-
+  const applyWithBubbleTransition = (targetTheme: Theme) => {
     const rect = buttonRef.current?.getBoundingClientRect();
     const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 36;
     const y = rect ? rect.top + rect.height / 2 : 32;
@@ -138,6 +133,7 @@ export function ThemeToggle() {
 
     if (!prefersReducedMotion && typeof doc.startViewTransition === 'function') {
       const root = document.documentElement;
+      const currentTransitionId = ++transitionIdRef.current;
       root.classList.add('vacuum-decay-transition');
 
       const transition = doc.startViewTransition(() => {
@@ -148,6 +144,7 @@ export function ThemeToggle() {
 
       transition.ready
         .then(() => {
+          if (transitionIdRef.current !== currentTransitionId) return;
           root.animate(
             {
               clipPath: [
@@ -166,11 +163,13 @@ export function ThemeToggle() {
 
       transition.finished
         .finally(() => {
-          root.classList.remove('vacuum-decay-transition');
+          if (transitionIdRef.current === currentTransitionId) {
+            root.classList.remove('vacuum-decay-transition');
+          }
         })
         .catch(() => {});
 
-      showToast(nextMsg, BUBBLE_DURATION_MS - 60);
+      showToast(nextMsg, BUBBLE_DURATION_MS - 100);
     } else {
       setTheme(targetTheme);
       if (!prefersReducedMotion) {
@@ -186,21 +185,15 @@ export function ThemeToggle() {
   };
 
   const handleClick = () => {
-    const now = Date.now();
-    const recent = clickTimestampsRef.current.filter((ts) => now - ts < DECAY_WINDOW_MS);
-    recent.push(now);
-
-    if (recent.length >= DECAY_CLICKS) {
-      clickTimestampsRef.current = [];
-      triggerFalseVacuumDecay();
-      return;
-    }
-
-    clickTimestampsRef.current = recent;
     const order: Theme[] = ['system', 'light', 'dark'];
     const index = order.indexOf(theme);
     const next = order[(index + 1) % order.length];
-    setTheme(next);
+
+    if (resolveTheme(theme) !== resolveTheme(next)) {
+      applyWithBubbleTransition(next);
+    } else {
+      setTheme(next);
+    }
   };
 
   return (
