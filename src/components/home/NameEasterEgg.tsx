@@ -6,8 +6,8 @@ import { motion } from 'framer-motion';
 import { Volume2, VolumeX, X } from 'lucide-react';
 
 const VIDEO_CLIPS = [
-    '/media/chibi-01.mp4',
     '/media/chibi-02.mp4',
+    '/media/chibi-01.mp4',
     '/media/chibi-03.mp4',
     '/media/chibi-04.mp4',
     '/media/chibi-05.mp4',
@@ -19,7 +19,7 @@ const VIDEO_CLIPS = [
     '/media/chibi-11.mp4',
     '/media/chibi-12.mp4',
 ] as const;
-const TRIGGER_CLICKS = 5;
+const TRIGGER_CLICKS = 3;
 const TRIGGER_WINDOW_MS = 3000;
 const DEFAULT_VOLUME = 0.55;
 const AUTO_CLOSE_DELAY_MS = 850;
