@@ -6,11 +6,18 @@ import { motion } from 'framer-motion';
 import { Volume2, VolumeX, X } from 'lucide-react';
 
 const VIDEO_CLIPS = [
-    '/media/chibi.mp4',
-    '/media/chibi-2.mp4',
-    '/media/chibi-3.mp4',
-    '/media/chibi-4.mp4',
-    '/media/chibi-5.mp4',
+    '/media/chibi-01.mp4',
+    '/media/chibi-02.mp4',
+    '/media/chibi-03.mp4',
+    '/media/chibi-04.mp4',
+    '/media/chibi-05.mp4',
+    '/media/chibi-06.mp4',
+    '/media/chibi-07.mp4',
+    '/media/chibi-08.mp4',
+    '/media/chibi-09.mp4',
+    '/media/chibi-10.mp4',
+    '/media/chibi-11.mp4',
+    '/media/chibi-12.mp4',
 ] as const;
 const TRIGGER_CLICKS = 5;
 const TRIGGER_WINDOW_MS = 3000;
