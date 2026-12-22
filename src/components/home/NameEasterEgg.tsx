@@ -5,7 +5,13 @@ import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX, X } from 'lucide-react';
 
-const VIDEO_SRC = '/media/chibi.mp4';
+const VIDEO_CLIPS = [
+    '/media/chibi.mp4',
+    '/media/chibi-2.mp4',
+    '/media/chibi-3.mp4',
+    '/media/chibi-4.mp4',
+    '/media/chibi-5.mp4',
+] as const;
 const TRIGGER_CLICKS = 5;
 const TRIGGER_WINDOW_MS = 3000;
 const DEFAULT_VOLUME = 0.55;
@@ -21,6 +27,7 @@ export default function NameEasterEgg({ name }: NameEasterEggProps) {
     const [isMuted, setIsMuted] = useState(false);
 
     const clickTimestampsRef = useRef<number[]>([]);
+    const clipIndexRef = useRef(0);
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -62,11 +69,15 @@ export default function NameEasterEgg({ name }: NameEasterEggProps) {
         clearCloseTimer();
         setIsOpen(true);
 
+        const nextSrc = VIDEO_CLIPS[clipIndexRef.current];
+        clipIndexRef.current = (clipIndexRef.current + 1) % VIDEO_CLIPS.length;
+
         const video = videoRef.current;
         if (!video) return;
 
-        if (!video.getAttribute('src')) {
-            video.src = VIDEO_SRC;
+        if (video.getAttribute('src') !== nextSrc) {
+            video.setAttribute('src', nextSrc);
+            video.load();
         } else {
             video.currentTime = 0;
         }
@@ -75,7 +86,10 @@ export default function NameEasterEgg({ name }: NameEasterEggProps) {
 
         const playPromise = video.play();
         if (playPromise !== undefined) {
-            playPromise.catch(() => {
+            playPromise.catch((err: unknown) => {
+                if (err instanceof DOMException && err.name === 'AbortError') {
+                    return;
+                }
                 video.muted = true;
                 setIsMuted(true);
                 void video.play().catch(() => {});
