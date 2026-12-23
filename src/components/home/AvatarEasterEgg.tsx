@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const DANCE_SRC = '/media/chibi-dance.webp';
+const DANCE_SRC = '/media/chibi-dance.webp?v=2';
 const TRIGGER_CLICKS = 3;
 const TRIGGER_WINDOW_MS = 2500;
 
@@ -43,7 +43,7 @@ export default function AvatarEasterEgg({ src, alt }: AvatarEasterEggProps) {
 
     return (
         <div className="relative w-44 h-44 sm:w-48 sm:h-48 mb-5">
-            <div className="pointer-events-none absolute inset-x-0 bottom-full -mb-[4px] flex justify-end pr-2.5 z-0">
+            <div className="pointer-events-none absolute inset-x-0 bottom-full -mb-[6px] flex justify-end pr-1 sm:pr-1.5 z-0">
                 <AnimatePresence>
                     {isDancing && (
                         <motion.button
@@ -66,10 +66,10 @@ export default function AvatarEasterEgg({ src, alt }: AvatarEasterEggProps) {
                             <img
                                 src={DANCE_SRC}
                                 alt=""
-                                width={180}
-                                height={202}
+                                width={216}
+                                height={226}
                                 draggable={false}
-                                className="block w-[70px] sm:w-[78px] h-auto drop-shadow-[0_3px_4px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+                                className="block w-[80px] sm:w-[90px] h-auto"
                             />
                         </motion.button>
                     )}
