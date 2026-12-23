@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import {
     EnvelopeIcon,
@@ -16,6 +15,7 @@ import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
 import NameEasterEgg from '@/components/home/NameEasterEgg';
+import AvatarEasterEgg from '@/components/home/AvatarEasterEgg';
 
 const OrcidIcon = ({ className }: { className?: string }) => (
     <svg
@@ -95,16 +95,7 @@ export default function Profile({ author, social, features, status, researchInte
     return (
         <aside className="lg:sticky lg:top-24 flex flex-col items-center lg:items-start text-center lg:text-left">
             {author.avatar && (
-                <div className="w-44 h-44 sm:w-48 sm:h-48 mb-5 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/[0.08] dark:ring-white/[0.12]">
-                    <Image
-                        src={author.avatar}
-                        alt={author.name}
-                        width={224}
-                        height={224}
-                        className="w-full h-full object-cover object-[32%_center]"
-                        priority
-                    />
-                </div>
+                <AvatarEasterEgg src={author.avatar} alt={author.name} />
             )}
 
             <div className="mb-4">
