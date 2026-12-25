@@ -89,7 +89,7 @@ export default function AvatarEasterEgg({ src, alt }: AvatarEasterEggProps) {
                     width={224}
                     height={224}
                     draggable={false}
-                    className="w-full h-full object-cover object-[32%_center]"
+                    className="w-full h-full object-cover object-center"
                     priority
                 />
             </div>
