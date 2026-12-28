@@ -6,18 +6,18 @@ import { motion } from 'framer-motion';
 import { Volume2, VolumeX, X } from 'lucide-react';
 
 const VIDEO_CLIPS = [
-    '/media/chibi-02.mp4',
-    '/media/chibi-01.mp4',
-    '/media/chibi-03.mp4',
-    '/media/chibi-04.mp4',
-    '/media/chibi-05.mp4',
-    '/media/chibi-06.mp4',
-    '/media/chibi-07.mp4',
-    '/media/chibi-08.mp4',
-    '/media/chibi-09.mp4',
-    '/media/chibi-10.mp4',
-    '/media/chibi-11.mp4',
-    '/media/chibi-12.mp4',
+    '/media/chibi-02.mp4?v=2',
+    '/media/chibi-01.mp4?v=2',
+    '/media/chibi-03.mp4?v=2',
+    '/media/chibi-04.mp4?v=2',
+    '/media/chibi-05.mp4?v=2',
+    '/media/chibi-06.mp4?v=2',
+    '/media/chibi-07.mp4?v=2',
+    '/media/chibi-08.mp4?v=2',
+    '/media/chibi-09.mp4?v=2',
+    '/media/chibi-10.mp4?v=2',
+    '/media/chibi-11.mp4?v=2',
+    '/media/chibi-12.mp4?v=2',
 ] as const;
 const TRIGGER_CLICKS = 3;
 const TRIGGER_WINDOW_MS = 3000;
@@ -178,11 +178,11 @@ export default function NameEasterEgg({ name }: NameEasterEggProps) {
                             : { duration: 0.22, ease: 'easeIn' }
                     }
                     aria-hidden={!isOpen}
-                    className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[188px] sm:w-[228px] origin-bottom-right ${
+                    className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[204px] sm:w-[248px] origin-bottom-right ${
                         isOpen ? 'pointer-events-auto' : 'pointer-events-none'
                     }`}
                 >
-                    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-950 shadow-2xl ring-1 ring-black/15 dark:ring-white/15">
+                    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-neutral-950 shadow-2xl ring-1 ring-black/15 dark:ring-white/15">
                         <video
                             ref={videoRef}
                             playsInline
