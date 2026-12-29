@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const DANCE_SRC = '/media/chibi-dance.webp?v=2';
+const DANCE_SRC = '/media/nuonuo-dance.webp';
 const TRIGGER_CLICKS = 3;
 const TRIGGER_WINDOW_MS = 2500;
 
@@ -76,17 +76,17 @@ export default function Footer() {
                 }}
                 onClick={() => setIsDancing(false)}
                 onContextMenu={(e) => e.preventDefault()}
-                aria-label="Hide floating dancing Phoebe"
+                aria-label="Hide floating dancing Nuonuo"
                 className="fixed top-[62px] lg:top-[72px] right-2.5 sm:right-5 z-40 cursor-pointer select-none focus:outline-none origin-right"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={DANCE_SRC}
                   alt=""
-                  width={216}
-                  height={226}
+                  width={220}
+                  height={290}
                   draggable={false}
-                  className="block w-[84px] sm:w-[98px] h-auto"
+                  className="block w-[82px] sm:w-[94px] h-auto"
                 />
               </motion.button>
             )}
