@@ -7,6 +7,7 @@ import { Volume2, VolumeX, X } from 'lucide-react';
 
 const VIDEO_CLIPS = [
     '/media/chibi-02.mp4?v=2',
+    '/media/chibi-13.mp4',
     '/media/chibi-01.mp4?v=2',
     '/media/chibi-03.mp4?v=2',
     '/media/chibi-04.mp4?v=2',
