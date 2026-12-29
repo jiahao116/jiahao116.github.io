@@ -86,7 +86,7 @@ export default function Footer() {
                   width={220}
                   height={290}
                   draggable={false}
-                  className="block w-[82px] sm:w-[94px] h-auto"
+                  className="block w-[64px] sm:w-[72px] h-auto"
                 />
               </motion.button>
             )}
